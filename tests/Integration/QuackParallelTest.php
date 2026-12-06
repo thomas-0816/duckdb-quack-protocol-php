@@ -3,9 +3,9 @@
 namespace DuckDB\Quack\Tests\Integration;
 
 use DuckDB\Quack\QuackClient;
+use parallel\Runtime;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
-use parallel\Runtime;
 
 final class QuackParallelTest extends TestCase
 {
@@ -27,7 +27,7 @@ final class QuackParallelTest extends TestCase
         }
         $result = [];
         foreach ($futures as $future) {
-            $result[] = $future->value();
+            $result[] = $future?->value();
         }
         self::assertSame(1, intval(floor(microtime(true) - $start)));
         self::assertSame([0, 1, 2, 3, 4, 5, 6, 7], $result);

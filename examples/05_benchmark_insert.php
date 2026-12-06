@@ -79,5 +79,7 @@ $db->execute('DROP TABLE t1_b4');
 unset($data);
 unset($data2);
 gc_collect_cycles();
+gc_mem_caches();
 
 echo memory_get_peak_usage(true) / (1024 * 1024), PHP_EOL;
+echo memory_get_usage(true) / (1024 * 1024), PHP_EOL;
