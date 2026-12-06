@@ -32,5 +32,6 @@ final class QuackExamplesTest extends TestCase
         $output = ob_get_contents();
         ob_end_clean();
         self::assertNotEmpty($output);
+        gc_mem_caches();
     }
 }
