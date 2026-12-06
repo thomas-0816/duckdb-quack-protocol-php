@@ -119,6 +119,29 @@ unset($db); // Disconnect
 
 more examples coming soon ...
 
+## Parallel extension (PHP-zts)
+
+```php
+use DuckDB\Quack\QuackClient;
+use parallel\Runtime;
+
+$futures = [
+    new Runtime(__DIR__ . '/vendor/autoload.php')->run(function() {
+        $db = QuackClient::connect('http://127.0.0.1:9494', 'secret', 3, 10);
+        $db->execute('select sleep_ms(1000)');
+        return null;
+    }),
+    new Runtime(__DIR__ . '/vendor/autoload.php')->run(function() {
+        $db = QuackClient::connect('http://127.0.0.1:9494', 'secret', 3, 10);
+        $db->execute('select sleep_ms(1000)');
+        return null;
+    }),
+];
+var_dump($futures[0]->value());
+var_dump($futures[1]->value());
+# total 1s
+```
+
 ## Timeout Configuration
 
 ```php
@@ -135,7 +158,7 @@ One query can span over multiple requests.
 ```php
 use DuckDB\Quack\QuackClient;
 
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/vendor/autoload.php';
 
 // file location of self-signed public key
 $pemFile = getenv('HOME') . '/.duckdb/extension_data/quack/server.pem';

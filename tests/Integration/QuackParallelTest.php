@@ -5,6 +5,7 @@ namespace DuckDB\Quack\Tests\Integration;
 use DuckDB\Quack\QuackClient;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\TestCase;
+use parallel\Runtime;
 
 final class QuackParallelTest extends TestCase
 {
@@ -14,7 +15,7 @@ final class QuackParallelTest extends TestCase
         $start = microtime(true);
         $runtimes = [];
         for ($i = 0; $i < 8; $i++) {
-            $runtimes[] = new \parallel\Runtime(__DIR__ . '/../../vendor/autoload.php');
+            $runtimes[] = new Runtime(__DIR__ . '/../../vendor/autoload.php');
         }
         $futures = [];
         for ($i = 0; $i < 8; $i++) {
