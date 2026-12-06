@@ -20,7 +20,7 @@ $db = QuackClient::connect('http://127.0.0.1:9494', 'secret', 3, 10);
 
 // default quack_prepare_inline_rows = 24576
 $start = microtime(true);
-$result = $db->fetchAll('select s from range(1_000_000) t(s)');
+$result = $db->fetchColumn('select s from range(1_000_000) t(s)');
 echo microtime(true) - $start, PHP_EOL;
 
 var_dump([$result[0], $result[999999]]);
