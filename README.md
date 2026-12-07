@@ -14,6 +14,8 @@ All DuckDB types are supported: Text, Numeric, Date, Time, Interval, JSON, Array
 
 Supported PHP versions (nts & zts): 8.2, 8.3, 8.4, 8.5, 8.6
 
+Supported SAPIs and async: php-cli, php-fpm, mod_php, FrankenPHP, Swoole, parallel
+
 ## Requirements
 
 - PHP 8.2+
@@ -139,6 +141,33 @@ $futures = [
 ];
 var_dump($futures[0]->value());
 var_dump($futures[1]->value());
+# total 1s
+```
+
+## Swoole extension (PHP-zts, PHP-nts)
+
+```php
+use DuckDB\Quack\QuackClient;
+use Swoole\Coroutine;
+
+ini_set('swoole.aio_thread_num', 8); // default: max. number of CPU cores
+// server workers: $server->set(['worker_num' => 8]);
+
+Coroutine\run(function() {
+    $waitGroup = new Coroutine\WaitGroup();
+    $results = [];
+    for ($i = 0; $i < 8; $i++) {
+        $waitGroup->add();
+        Coroutine::create(function () use ($waitGroup, $i, &$results) {
+            $db = QuackClient::connect('http://127.0.0.1:9494', 'secret', 3, 10);
+            $db->execute('select sleep_ms(1000)');
+            $results[] = $i;
+            $waitGroup->done();
+        });
+    }
+    $waitGroup->wait(10);
+    var_dump($results);
+});
 # total 1s
 ```
 
