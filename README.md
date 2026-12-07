@@ -1,4 +1,4 @@
-# PHP client for DuckDB Quack Remote Protocol
+# PHP client for DuckDB (Quack Remote Protocol)
 
 <img width="500" height="273" alt="logo" src="logo.jpg" />
 
