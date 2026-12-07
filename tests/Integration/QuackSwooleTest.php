@@ -10,7 +10,7 @@ use Swoole\Coroutine;
 final class QuackSwooleTest extends TestCase
 {
     #[RequiresPhpExtension('swoole')]
-    public function testParallelSleep(): void
+    public function testSwooleDuckDbSleep(): void
     {
         ini_set('swoole.aio_thread_num', 8); // default: max. number of CPU cores
         $start = microtime(true);

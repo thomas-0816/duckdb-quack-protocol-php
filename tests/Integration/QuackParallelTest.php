@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 final class QuackParallelTest extends TestCase
 {
     #[RequiresPhpExtension('parallel')]
-    public function testParallelSleep(): void
+    public function testParallelDuckDbSleep(): void
     {
         $start = microtime(true);
         $runtimes = [];
