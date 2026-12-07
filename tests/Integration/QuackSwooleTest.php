@@ -28,7 +28,7 @@ final class QuackSwooleTest extends TestCase
             }
             $waitGroup->wait(10);
             sort($results);
-            self::assertSame([], $results);
+            self::assertSame(range(0, 7), $results);
         });
         self::assertSame(1, intval(floor(microtime(true) - $start)));
     }
