@@ -168,7 +168,6 @@ final class TransportCurl implements TransportInterface
             CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_MAXREDIRS => 0,
             CURLOPT_TCP_NODELAY => true,
-            CURLOPT_TCP_KEEPALIVE => 1,
             // CURLOPT_BUFFERSIZE => keep default 16kB
             // CURLOPT_UPLOAD_BUFFERSIZE => keep default 64kB
         ];
@@ -183,6 +182,9 @@ final class TransportCurl implements TransportInterface
         if (!curl_setopt_array($curl, $options)) {
             throw new TransportException('failed to set curl options');
         }
+
+        // Swoole can't handle TCP_KEEPALIVE in curl_setopt_array()
+        curl_setopt($curl, CURLOPT_TCP_KEEPALIVE, 1);
 
         return $this->curl = $curl;
     }
