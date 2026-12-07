@@ -14,7 +14,7 @@ final class QuackSwooleTest extends TestCase
     {
         ini_set('swoole.aio_thread_num', 8); // default: max. number of CPU cores
         $start = microtime(true);
-        Coroutine\run(function() {
+        Coroutine\run(function () {
             $waitGroup = new Coroutine\WaitGroup();
             $results = [];
             for ($i = 0; $i < 8; $i++) {
