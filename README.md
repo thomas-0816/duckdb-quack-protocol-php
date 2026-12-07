@@ -123,6 +123,10 @@ more examples coming soon ...
 
 ## Parallel extension (PHP-zts)
 
+```bash
+pie install pecl/parallel
+```
+
 ```php
 use DuckDB\Quack\QuackClient;
 use parallel\Runtime;
@@ -144,7 +148,13 @@ var_dump($futures[1]->value());
 # total 1s
 ```
 
+Read more about [parallel](https://github.com/krakjoe/parallel)
+
 ## Swoole extension (PHP-zts, PHP-nts)
+
+```bash
+pie install swoole/swoole
+```
 
 ```php
 use DuckDB\Quack\QuackClient;
@@ -170,6 +180,8 @@ Coroutine\run(function() {
 });
 # total 1s
 ```
+
+Read more about [swoole](https://github.com/swoole/swoole-src)
 
 ## Timeout Configuration
 
