@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Swoole\Coroutine;
+
+/**
+ * Static-analysis stub for Swoole's WaitGroup, which is missing from the
+ * phpstorm-stubs bundled with PHPStan. Signatures match swoole >= 4.4.
+ */
+class WaitGroup
+{
+    public function add(int $delta = 1): bool {}
+
+    public function done(): bool {}
+
+    public function wait(float $timeout = -1): bool {}
+}

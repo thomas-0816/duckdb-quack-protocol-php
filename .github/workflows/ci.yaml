@@ -63,7 +63,7 @@ jobs:
           php-version: ${{ matrix.php-version }}
           coverage: pcov
           tools: composer
-          extensions: ${{ matrix.thread-safety == 'zts' && format('{0},parallel,swoole', matrix.curl) || format('{0},swoole', matrix.curl) }}
+          extensions: ${{ (matrix.thread-safety == 'zts' && format('{0},parallel', matrix.curl)) || matrix.curl }}${{ matrix.php-version != '8.6' && ',swoole' || '' }}
         env:
           phpts: ${{ matrix.thread-safety }}
       - name: Tests
